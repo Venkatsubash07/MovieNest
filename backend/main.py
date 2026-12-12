@@ -246,8 +246,10 @@ app = FastAPI(
     title="MovieNest API",
     version=API_VERSION,
 )
-
-
+#for uptime monitoring added by subash
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "message": "Server is running"}
 # ============================================================
 # CORS
 # ============================================================
